@@ -2,8 +2,8 @@
 
 llmfit's hardware sizing (``scan`` / ``can``) is runtime-agnostic and needs no
 server at all. This module adds *measured* benchmarking for any
-OpenAI-compatible local server — **llama.cpp** (``llama-server``), **MLX**
-(``mlx_lm.server``), **LM Studio**, **vLLM**, etc. — by streaming a completion
+OpenAI-compatible local server, **llama.cpp** (``llama-server``), **MLX**
+(``mlx_lm.server``), **LM Studio**, **vLLM**, etc., by streaming a completion
 and timing tokens as they arrive.
 """
 
@@ -123,7 +123,7 @@ def parse_sse_line(line: str) -> str | None:
 
     Returns the delta text, the literal ``"[DONE]"`` sentinel, or ``None`` for
     lines with no generated token (blank lines, role-only deltas, comments).
-    For throughput, a reasoning-model's ``reasoning`` tokens count too — they
+    For throughput, a reasoning-model's ``reasoning`` tokens count too, they
     are real decoded tokens, so we measure them.
     """
     line = line.strip()

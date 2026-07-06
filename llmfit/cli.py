@@ -93,7 +93,7 @@ def scan() -> None:
                 tbl.add_row(m.name, f"{f.footprint_gb:.1f} GB", _status_text(f.status))
             console.print(tbl)
     else:
-        console.print(f"\n[dim]Ollama not reachable at {client.host} — "
+        console.print(f"\n[dim]Ollama not reachable at {client.host}, "
                       "skipping installed models. Start it with `ollama serve`.[/]")
 
     # Catalog recommendations.
@@ -126,10 +126,10 @@ def can_cmd(target: str) -> None:
         sys.exit(1)
 
     if ans.best_quant:
-        head = (f"[bold green]Yes[/] — a {ans.params_b:g}B model fits on your "
+        head = (f"[bold green]Yes[/], a {ans.params_b:g}B model fits on your "
                 f"{budget:.0f} GB budget at [bold]{ans.best_quant}[/] or smaller.")
     else:
-        head = (f"[bold red]No[/] — a {ans.params_b:g}B model won't fit your "
+        head = (f"[bold red]No[/], a {ans.params_b:g}B model won't fit your "
                 f"{budget:.0f} GB budget, even at the smallest quantization.")
     console.print("\n" + head + "\n")
 
@@ -207,7 +207,7 @@ def bench(model: str | None, tokens: int, backend: str, base_url: str | None) ->
                 err.print("[red]error[/] no generative models installed to benchmark.")
                 sys.exit(1)
             model = candidates[-1].name
-            console.print(f"[dim]no model given — benchmarking smallest: {model}[/]")
+            console.print(f"[dim]no model given, benchmarking smallest: {model}[/]")
     else:
         client = bk.OpenAICompatBench(base_url=endpoint, label=label)
         if not client.is_up():
@@ -222,7 +222,7 @@ def bench(model: str | None, tokens: int, backend: str, base_url: str | None) ->
                           "pass one explicitly.")
                 sys.exit(1)
             model = served[0]
-            console.print(f"[dim]no model given — using served: {model}[/]")
+            console.print(f"[dim]no model given, using served: {model}[/]")
 
     with console.status(f"[bold]benchmarking[/] {model} on {label} ..."):
         try:

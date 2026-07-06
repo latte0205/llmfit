@@ -13,7 +13,7 @@ pip install -e ".[dev]"
 pytest
 ```
 
-The test suite is **fully offline** — hardware probing and Ollama calls are
+The test suite is **fully offline**, hardware probing and Ollama calls are
 isolated from the pure logic, so you do not need a GPU or a running Ollama to
 develop or to pass CI.
 
@@ -21,7 +21,7 @@ develop or to pass CI.
 
 - **Sharper footprint math.** The estimates in `llmfit/catalog.py` (bits-per-weight
   per quant, KV-cache scaling, overhead factors) are deliberately simple. Better
-  models, backed by measurements, are very welcome — keep them transparent and
+  models, backed by measurements, are very welcome, keep them transparent and
   add cases to `tests/test_catalog.py`.
 - **More hardware backends.** `llmfit/hardware.py` detects Apple Silicon and
   NVIDIA today. AMD (ROCm), Intel Arc, and better multi-GPU handling are open.

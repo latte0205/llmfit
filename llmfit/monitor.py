@@ -54,7 +54,7 @@ def _render(hw: Hardware, client: Ollama) -> Group:
     except OllamaError:
         loaded = []
     if not loaded:
-        models.add_row("[dim]— no models loaded —[/]", "", "", "")
+        models.add_row("[dim], no models loaded ,[/]", "", "", "")
     else:
         for m in loaded:
             gpu_pct = m.gpu_fraction * 100
@@ -66,7 +66,7 @@ def _render(hw: Hardware, client: Ollama) -> Group:
     return Group(
         Panel(sys_tbl, title=f"[bold]{hw.chip}[/]  ·  {hw.cpu_cores} cores",
               border_style="blue"),
-        Panel(models, title="[bold]Ollama — resident models[/]",
+        Panel(models, title="[bold]Ollama, resident models[/]",
               border_style="magenta"),
         Text("press Ctrl-C to quit", style="dim"),
     )

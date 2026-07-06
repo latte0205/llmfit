@@ -28,7 +28,7 @@ It reads your actual hardware (RAM, CPU, GPU / unified memory), estimates each m
 $ llmfit can 32b
 ```
 ```text
-Yes — a 32B model fits on your 19 GB budget at Q2_K or smaller.
+Yes, a 32B model fits on your 19 GB budget at Q2_K or smaller.
 
 quant   est. to run  fit
 Q5_K_M      26.2 GB  ✗ won't fit
@@ -52,7 +52,7 @@ llmfit                    # full report for your machine
 
 ---
 
-## `llmfit` — the full report
+## `llmfit`, the full report
 
 Run it with no arguments to see your machine, your installed models graded for fit, and the most capable models you could comfortably add.
 
@@ -82,22 +82,22 @@ Gemma 9B                     9B       6.3 GB  ✓ comfortable  quality mid-size
 
 The **model budget** is the memory llmfit considers safe to spend on a model: bounded by VRAM on a discrete NVIDIA GPU, ~72% of unified memory on Apple Silicon, or a conservative slice of RAM for CPU-only machines, always leaving headroom for the OS.
 
-## `llmfit can <size>` — instant yes/no
+## `llmfit can <size>`, instant yes/no
 
 ```bash
 $ llmfit can 70b
 ```
 ```text
-No — a 70B model won't fit your 19 GB budget, even at the smallest quantization.
+No, a 70B model won't fit your 19 GB budget, even at the smallest quantization.
 ```
 
 Pass a raw size (`32b`, `13b`, `7b`) or a tagged name (`qwen2.5:14b`). You get a per-quantization breakdown so you can see exactly where the line is.
 
-## `llmfit models` — grade what you've installed
+## `llmfit models`, grade what you've installed
 
 A detailed table of every installed Ollama model: parameter count, quantization, on-disk size, estimated memory to run, and whether it fits your budget. Great for spotting the model that's quietly forcing everything onto the CPU.
 
-## `llmfit bench [model]` — real tokens/sec
+## `llmfit bench [model]`, real tokens/sec
 
 Estimates are nice; measurements are better. `bench` runs a short generation and reports actual throughput.
 
@@ -131,7 +131,7 @@ time to first token  0.35 s
 
 > The hardware report (`llmfit`, `llmfit can`) is runtime-agnostic and needs no server at all. The Ollama-specific views (`models`, `top`) read Ollama's API; `bench` works with Ollama, llama.cpp, MLX, LM Studio, and vLLM.
 
-## `llmfit top` — htop for your local models
+## `llmfit top`, htop for your local models
 
 A live view of system memory and CPU, plus the models currently resident in Ollama: how much memory each holds, whether it's on GPU or spilled to CPU, and when it will unload.
 
@@ -140,7 +140,7 @@ A live view of system memory and CPU, plus the models currently resident in Olla
 │ RAM  ███████████████████████░   95%   19.8 / 26 GB           │
 │ CPU  ██████████░░░░░░░░░░░░░░   40%                           │
 ╰──────────────────────────────────────────────────────────────╯
-╭──────────────────── Ollama — resident models ────────────────╮
+╭──────────────────── Ollama, resident models ────────────────╮
 │  loaded model     size      placement      unloads in        │
 │  qwen3.5:9b       14.4 GB   100% GPU              5m          │
 ╰──────────────────────────────────────────────────────────────╯
@@ -180,7 +180,7 @@ Contributions welcome, especially sharper footprint math and more hardware backe
 
 - [ ] AMD (ROCm) and Intel Arc GPU detection
 - [ ] Context-length slider: see footprint at 8K / 32K / 128K
-- [ ] `llmfit pull <size>` — suggest and pull the best-fitting tag for a family
+- [ ] `llmfit pull <size>`, suggest and pull the best-fitting tag for a family
 - [ ] Multi-GPU budgets
 
 ## License
