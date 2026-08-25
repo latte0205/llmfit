@@ -12,6 +12,7 @@ import os
 import urllib.error
 import urllib.request
 from dataclasses import dataclass
+from typing import Iterator
 
 
 class OllamaError(RuntimeError):
@@ -147,3 +148,18 @@ class Ollama:
         load_ns = int(body.get("load_duration", 0) or 0)
         return BenchResult(model, eval_count, eval_tps, prompt_count,
                            prompt_tps, load_ns / 1e9)
+
+    def pull_stream(self, model: str) -> Iterator[dict]:
+        """Yield Ollama's newline-delimited progress objects for a local pull."""
+        url = f"{self._base()}/api/pull"
+        data = json.dumps({"model": model, "stream": True}).encode("utf-8")
+        req = urllib.request.Request(
+            url, data=data, headers={"Content-Type": "application/json"}
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+                for raw in resp:
+                    if raw.strip():
+                        yield json.loads(raw.decode("utf-8"))
+        except (urllib.error.URLError, ValueError) as exc:
+            raise OllamaError(f"Could not pull {model} from local Ollama.") from exc
