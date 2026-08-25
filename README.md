@@ -146,6 +146,36 @@ A live view of system memory and CPU, plus the models currently resident in Olla
 ╰──────────────────────────────────────────────────────────────╯
 ```
 
+## Web UI
+
+llmfit includes a colorful, keyboard-friendly browser interface with two intentionally separate modes.
+
+### Public manual calculator
+
+The files in `llmfit/web_static/` can be hosted as a static site. Visitors enter RAM, VRAM, and memory architecture manually; all fit calculations happen in their browser. The public page does not detect hardware, contact localhost, discover services, or control Ollama. It requires no account and sends no hardware values anywhere.
+
+Status is conveyed with both color and text: green means comfortable, yellow means tight, and red means maxed out or unable to fit. Blue marks informational UI. Memory and speed figures are engineering estimates, not benchmarks or guarantees.
+
+### Local hardware and Ollama dashboard
+
+Run the local-only server explicitly:
+
+```bash
+llmfit web
+# choose another loopback port without opening a browser
+llmfit web --port 9000 --no-open
+```
+
+The server binds to `127.0.0.1` by default and rejects non-loopback addresses. In local mode the page can display detected hardware, installed and loaded Ollama models, their fit and estimated speed, and model placement. A model download happens only after you enter and confirm a model name; the existing local Ollama API performs the pull and the page displays visible progress. Nothing remotely controls a visitor's Ollama instance.
+
+For development, run:
+
+```bash
+pytest
+node --check llmfit/web_static/app.js
+python -m build
+```
+
 ---
 
 ## How it works

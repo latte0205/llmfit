@@ -40,6 +40,11 @@ llmfit = "llmfit.cli:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["llmfit"]
+include = [
+    "llmfit/web_static/*.html",
+    "llmfit/web_static/*.css",
+    "llmfit/web_static/*.js",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

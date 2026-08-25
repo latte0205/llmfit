@@ -257,5 +257,19 @@ def top(interval: float) -> None:
     monitor.run(hw, client, interval=interval)
 
 
+@main.command(name="web")
+@click.option("--host", default="127.0.0.1", show_default=True,
+              help="Loopback address for the local-only server.")
+@click.option("--port", default=8765, show_default=True, type=click.IntRange(1, 65535))
+@click.option("--open/--no-open", "open_browser", default=True, show_default=True,
+              help="Open the local UI in the default browser.")
+def web_cmd(host: str, port: int, open_browser: bool) -> None:
+    """Start the local-only hardware and Ollama web dashboard."""
+    from . import web
+    if not web.is_loopback(host):
+        raise click.UsageError("--host must be a loopback address")
+    web.serve(host=host, port=port, open_browser=open_browser)
+
+
 if __name__ == "__main__":
     main()

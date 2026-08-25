@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>llmfit · Find your local model fit</title><link rel="stylesheet" href="styles.css"></head>
+<body><header class="hero"><nav><a class="brand" href="#">▰ llmfit</a><a href="https://github.com/latte0205/llmfit">GitHub ↗</a></nav>
+<div class="hero-copy"><p class="eyebrow">LOCAL LLM SIZING, WITHOUT THE GUESSWORK</p><h1>Find the model your machine was <em>made to run.</em></h1><p>Enter your hardware. Get honest memory estimates, smart quantization picks, and a speed range before you download.</p></div></header>
+<main><aside class="notice" aria-label="Privacy"><span>◆</span><div><strong>Private by design</strong><p>Your values stay in this browser. This public calculator cannot inspect your device or control Ollama.</p></div></aside>
+<section class="workspace"><form id="calculator" class="panel"><p class="step">01 · YOUR MACHINE</p><h2>Hardware profile</h2>
+<label for="memory-type">Memory setup</label><select id="memory-type"><option value="gpu">Discrete GPU</option><option value="unified">Unified memory</option><option value="cpu">CPU only</option></select>
+<div class="field-grid"><div><label for="ram">System RAM <small>GB</small></label><input id="ram" type="number" min="1" max="2048" value="32" required></div><div id="vram-wrap"><label for="vram">GPU VRAM <small>GB</small></label><input id="vram" type="number" min="1" max="512" value="12" required></div></div>
+<label for="cores">CPU cores</label><input id="cores" type="number" min="1" max="512" value="8" required>
+<button type="submit">Calculate my fit <span>→</span></button><p id="form-error" class="error" role="alert"></p></form>
+<section class="panel results" aria-labelledby="results-title"><p class="step">02 · YOUR MATCHES</p><div class="result-head"><h2 id="results-title">Recommended models</h2><div class="budget"><span>SAFE BUDGET</span><strong id="budget">12 GB</strong></div></div>
+<div class="legend" aria-label="Fit status legend"><span class="comfortable">● Comfortable</span><span class="tight">▲ Tight</span><span class="max">■ Maxed</span><span class="wont_fit">× Won't fit</span></div>
+<div id="results" aria-live="polite"></div><p class="fineprint">Engineering estimates, not guarantees. Context, runtime, and workload affect real usage and speed.</p></section></section>
+<section id="local-dashboard" hidden class="local"><p class="step">03 · LOCAL MODE</p><div class="local-head"><div><h2>Your local Ollama</h2><p>Visible only because you started <code>llmfit web</code> on this machine.</p></div><button id="refresh" class="secondary">Refresh</button></div><div id="local-content" aria-live="polite"></div>
+<form id="pull-form" class="pull"><label for="model-name">Download an Ollama model</label><div><input id="model-name" placeholder="qwen2.5:7b" pattern="[A-Za-z0-9._/-]+(:[A-Za-z0-9._-]+)?" required><button>Download</button></div></form><div id="pull-progress" aria-live="polite" role="status"></div></section>
+</main><footer><strong>llmfit</strong><span>Measure first. Download second.</span></footer><script src="app.js" defer></script></body></html>
